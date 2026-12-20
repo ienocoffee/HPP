@@ -532,51 +532,51 @@ function renderKaryawanPage() {
 
   return `
     <div class="two-col">
-      <div class="card">
-        <div class="card-header"><h3>Tambah Data Karyawan & PIN Kasir</h3></div>
-        <form id="form-employee">
-          <div class="form-row">
-            <div class="form-group">
-              <label>Nama Lengkap</label>
-              <input type="text" id="emp-name" placeholder="Nama karyawan" required />
-            </div>
-            <div class="form-group">
-              <label>Jabatan</label>
-              <input type="text" id="emp-role" placeholder="Barista / Kasir" required />
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Skema Gaji</label>
-              <select id="emp-pay-type">
-                <option value="monthly">Bulanan</option>
-                <option value="daily">Harian</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Gaji Pokok (Rp)</label>
-              <input type="number" id="emp-salary" min="0" placeholder="3000000" required />
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Target Penjualan (Rp)</label>
-              <input type="number" id="emp-target" min="0" placeholder="20000000" />
-            </div>
-            <div class="form-group">
-              <label>PIN Login Kasir (4-6 Digit)</label>
-              <input type="text" id="emp-pin" placeholder="1234" required />
-            </div>
-          </div>
-          <div class="form-group">
-            <label>Tunjangan / Fasilitas</label>
-            <input type="text" id="emp-benefits" placeholder="Uang makan, BPJS, Bonus" />
-          </div>
-          <button type="submit" class="btn btn-primary btn-block">Simpan Data Karyawan</button>
-        </form>
-      </div>
-
       <div>
+        <div class="card">
+          <div class="card-header"><h3>Tambah Data Karyawan & PIN Kasir</h3></div>
+          <form id="form-employee">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" id="emp-name" placeholder="Nama karyawan" required />
+              </div>
+              <div class="form-group">
+                <label>Jabatan</label>
+                <input type="text" id="emp-role" placeholder="Barista / Kasir" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Skema Gaji</label>
+                <select id="emp-pay-type">
+                  <option value="monthly">Bulanan</option>
+                  <option value="daily">Harian</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Gaji Pokok (Rp)</label>
+                <input type="number" id="emp-salary" min="0" placeholder="3000000" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Target Penjualan (Rp)</label>
+                <input type="number" id="emp-target" min="0" placeholder="20000000" />
+              </div>
+              <div class="form-group">
+                <label>PIN Login Kasir (4-6 Digit)</label>
+                <input type="text" id="emp-pin" placeholder="1234" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Tunjangan / Fasilitas</label>
+              <input type="text" id="emp-benefits" placeholder="Uang makan, BPJS, Bonus" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Simpan Data Karyawan</button>
+          </form>
+        </div>
+
         <div class="card">
           <div class="card-header"><h3>Daftar Karyawan</h3></div>
           <div class="table-wrap">
@@ -595,33 +595,33 @@ function renderKaryawanPage() {
             </table>
           </div>
         </div>
+      </div>
 
-        <div class="card">
-          <div class="card-header">
-            <h3>Rekap Absensi (${selectedAttMonth})</h3>
-            <div style="display:flex; gap:6px; align-items:center;">
-              <input type="month" id="filter-att-month" value="${selectedAttMonth}" style="width:auto;" />
-              <button class="btn btn-primary btn-sm" onclick="downloadAttendanceCSV()">Unduh CSV</button>
-            </div>
+      <div class="card">
+        <div class="card-header">
+          <h3>Rekap Absensi (${selectedAttMonth})</h3>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input type="month" id="filter-att-month" value="${selectedAttMonth}" style="width:auto;" />
+            <button class="btn btn-primary btn-sm" onclick="downloadAttendanceCSV()">Unduh CSV</button>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Tanggal</th><th>Nama Kasir</th><th>Masuk</th><th>Status</th></tr></thead>
-              <tbody>
-                ${filteredAtt.length === 0
-                  ? '<tr><td colspan="4" class="muted" style="text-align:center;">Belum ada catatan absensi pada bulan ini.</td></tr>'
-                  : [...filteredAtt].reverse().map(a => `
-                    <tr>
-                      <td>${a.date}</td>
-                      <td><strong>${a.employeeName}</strong></td>
-                      <td>${a.clockIn || '-'}</td>
-                      <td><span class="badge badge-ok">${a.status || 'Hadir'}</span></td>
-                    </tr>
-                  `).join('')
-                }
-              </tbody>
-            </table>
-          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tanggal</th><th>Nama Kasir</th><th>Masuk</th><th>Status</th></tr></thead>
+            <tbody>
+              ${filteredAtt.length === 0
+                ? '<tr><td colspan="4" class="muted" style="text-align:center;">Belum ada catatan absensi pada bulan ini.</td></tr>'
+                : [...filteredAtt].reverse().map(a => `
+                  <tr>
+                    <td>${a.date}</td>
+                    <td><strong>${a.employeeName}</strong></td>
+                    <td>${a.clockIn || '-'}</td>
+                    <td><span class="badge badge-ok">${a.status || 'Hadir'}</span></td>
+                  </tr>
+                `).join('')
+              }
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
