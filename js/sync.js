@@ -1,5 +1,12 @@
 let syncTimer = null;
 
+function isUserTypingInForm() {
+  const el = document.activeElement;
+  if (!el) return false;
+  const tag = el.tagName;
+  return tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA';
+}
+
 function setSyncIndicator(online, text) {
   const badge = document.getElementById('sync-badge');
   const lastText = document.getElementById('last-sync-text');
@@ -62,6 +69,11 @@ async function pullFromCloud(manual = false) {
     return false;
   }
 
+  // Jangan mengganggu jika pengguna sedang mengetik di kolom input (kecuali klik Sync manual)
+  if (!manual && isUserTypingInForm()) {
+    return false;
+  }
+
   try {
     const sep = url.includes('?') ? '&' : '?';
     const res = await fetch(`${url}${sep}action=getAll&t=${Date.now()}`, {
@@ -72,6 +84,7 @@ async function pullFromCloud(manual = false) {
     if (json.status === 'ok' && json.data) {
       const cloud = json.data;
       let stockChanged = false;
+      let hasNewData = false;
 
       // Gabungkan transaksi dari Kasir POS & Pesan Cepat lalu potong stok bahan otomatis
       const mapTx = {};
@@ -80,6 +93,7 @@ async function pullFromCloud(manual = false) {
         if (t && t.id) {
           if (!mapTx[t.id]) {
             mapTx[t.id] = t;
+            hasNewData = true;
           }
           if (!mapTx[t.id].stockDeducted) {
             deductStockForTransaction(mapTx[t.id]);
@@ -92,7 +106,12 @@ async function pullFromCloud(manual = false) {
       // Gabungkan absensi kasir dari POS
       const mapAtt = {};
       (AppState.attendance || []).forEach(a => { if (a && a.id) mapAtt[a.id] = a; });
-      (cloud.attendance || []).forEach(a => { if (a && a.id) mapAtt[a.id] = a; });
+      (cloud.attendance || []).forEach(a => {
+        if (a && a.id) {
+          if (!mapAtt[a.id]) hasNewData = true;
+          mapAtt[a.id] = a;
+        }
+      });
       AppState.attendance = Object.values(mapAtt);
 
       saveState(false);
@@ -101,7 +120,12 @@ async function pullFromCloud(manual = false) {
       }
 
       setSyncIndicator(true, 'Status: Cloud Tersambung');
-      if (typeof renderCurrentPage === 'function') renderCurrentPage();
+
+      // Render ulang halaman hanya jika diklik manual atau ada data masuk baru & user tidak sedang mengetik
+      if ((manual || hasNewData || stockChanged) && !isUserTypingInForm()) {
+        if (typeof renderCurrentPage === 'function') renderCurrentPage();
+      }
+
       if (manual) showToast('Sinkronisasi data selesai.');
       return true;
     }
@@ -116,7 +140,7 @@ function startAutoSyncLoop() {
   if (syncTimer) clearInterval(syncTimer);
   const sec = Math.max(10, Number(AppState.settings.syncIntervalSec || 15));
   syncTimer = setInterval(() => {
-    if (AppState.settings.appsScriptUrl && AppState.settings.autoSync) {
+    if (AppState.settings.appsScriptUrl && AppState.settings.autoSync && !isUserTypingInForm()) {
       pullFromCloud(false);
     }
   }, sec * 1000);
