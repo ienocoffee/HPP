@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HPP & Stok Manajemen - Coffee Shop</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="login-overlay">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-badge">HPP</div>
+        <h2 id="login-shop-name">IENO COFFEE</h2>
+        <p>Sistem HPP, Stok & Manajemen Kedai</p>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label>Username Admin</label>
+          <input type="text" id="login-user" placeholder="admin" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-pass" placeholder="••••••" required />
+        </div>
+        <p id="login-error" class="error-text hidden">Username atau password salah!</p>
+        <button type="submit" class="btn btn-primary btn-block">Masuk ke Sistem</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app-container" class="app-layout hidden">
+    <!-- SIDEBAR (FOREST GREEN) -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img id="sidebar-logo" src="" alt="Logo" class="shop-logo hidden" />
+        <div id="sidebar-logo-fallback" class="brand-badge">KOPI</div>
+        <div>
+          <h3 id="sidebar-shop-name">IENO COFFEE</h3>
+          <span id="sync-badge" class="sync-status offline">Status: Lokal / Offline</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="dashboard">Dashboard Ringkasan</button>
+        <button class="nav-item" data-page="hpp-stok">HPP & Stok Bahan</button>
+        <button class="nav-item" data-page="menu-produk">Menu & Resep</button>
+        <button class="nav-item" data-page="transaksi">Riwayat Transaksi</button>
+        <button class="nav-item" data-page="promo">Promo & Diskon</button>
+        <button class="nav-item" data-page="karyawan">Karyawan & Absensi</button>
+        <button class="nav-item" data-page="pengaturan">Pengaturan & Sync</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-sync-now" class="btn btn-light btn-sm btn-block">Sync Cloud Sekarang</button>
+        <button id="btn-logout" class="btn btn-danger btn-sm btn-block" style="margin-top:8px;">Keluar Sistem</button>
+      </div>
+    </aside>
+
+    <!-- CONTENT AREA (SAGE GREEN) -->
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Dashboard Ringkasan</h1>
+          <p id="page-subtitle" class="muted">Pantau performa penjualan, pendapatan, dan stok bahan baku</p>
+        </div>
+        <div class="topbar-actions">
+          <span id="last-sync-text" class="muted small">Belum tersinkron</span>
+        </div>
+      </header>
+
+      <div id="page-view" class="page-view"></div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/state.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
